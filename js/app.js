@@ -16,13 +16,25 @@ submit.addEventListener('click', function(){
         }
         else{
             let newpost = document.createElement('div')
-            newpost.innerHTML = "<h2 class='post-head'>" + headline + "</h2>" + "<p class='post-content'>" + content + "</P>" + '<button class="delete-btn"> Del </button>' + '<button class="edit-btn"> Edit </button>'
-            newpost.querySelector('.delete-btn').addEventListener('click', function(){
-                this.parentElement.remove()
+            newpost.classList.add('card')
+            let delbtn = document.createElement('button')
+            delbtn.classList.add('delete-btn')
+            delbtn.textContent="Delete"
+            let editbtn = document.createElement('button')
+            editbtn.classList.add('edit-btn')
+            editbtn.textContent="Edit"
+            newpost.innerHTML = "<h2 class='post-head'>" + headline + "</h2>" + "<p class='post-content'>" + content + "</P>" 
+            let btnContainer = document.createElement('div')
+            btnContainer.classList.add('card-buttons')
+            btnContainer.appendChild(delbtn)
+            btnContainer.appendChild(editbtn)
+            newpost.appendChild(btnContainer)
+            delbtn.addEventListener('click', function(){
+                this.parentElement.parentElement.remove()
             });
-            newpost.querySelector('.edit-btn').addEventListener('click', function(){
-                headEl.value = this.parentElement.querySelector('.post-head').textContent
-                contentEl.value = this.parentElement.querySelector('.post-content').textContent
+            editbtn.addEventListener('click', function(){
+                headEl.value = this.parentElement.parentElement.querySelector('.post-head').textContent
+                contentEl.value = this.parentElement.parentElement.querySelector('.post-content').textContent
                 editingPost = newpost
             })
             posts.appendChild(newpost)
